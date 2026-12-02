@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sandra Showalter Portfolio</title>
+<meta name="description" content="SEO and GEO work by Sandra Showalter: local SEO results, AI search visibility, and the AI tools she built to audit, propose, and report faster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sandra Showalter",
+  "jobTitle": "SEO & GEO Specialist",
+  "email": "sshowalter73@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Houston", "addressRegion": "TX", "addressCountry": "US" },
+  "sameAs": ["https://www.linkedin.com/in/sandra-showalter/", "https://nerdandfound.com"],
+  "knowsAbout": ["Local SEO", "Google Business Profile", "Generative Engine Optimization", "Answer Engine Optimization", "Technical SEO", "Structured data", "Google Analytics 4", "Claude Code"]
+}
+</script>
+<style>
+/* Layout: one reading column that widens for screenshots; the hero is styled as a search result, the page's own subject. */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #56627a;
+  --line: #dde3ec;
+  --accent: #b86e00;
+  --accent-soft: #fff3df;
+  --serp: #1a46c4;
+  --good: #137a4b;
+  --shadow: 0 1px 2px rgba(20,32,51,.06), 0 8px 24px rgba(20,32,51,.06);
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1724; --surface: #172235; --ink: #e8edf5; --muted: #a3afc4; --line: #2a3850;
+    --accent: #f0ac3e; --accent-soft: #2b2416; --serp: #8fb0ff; --good: #5ed29a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1724; --surface: #172235; --ink: #e8edf5; --muted: #a3afc4; --line: #2a3850;
+  --accent: #f0ac3e; --accent-soft: #2b2416; --serp: #8fb0ff; --good: #5ed29a;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 4.5rem; }
+.prose { max-width: 66ch; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); font-weight: 800; letter-spacing: -.01em; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--serp); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.eyebrow { font: 600 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+section { display: grid; gap: 1.25rem; }
+.section-head { display: grid; gap: .6rem; }
+
+/* Hero as a search result */
+.hero { padding-top: 3.5rem; display: grid; gap: 1.75rem; }
+.query {
+  display: flex; align-items: center; gap: .75rem; max-width: 640px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: .7rem 1.2rem; box-shadow: var(--shadow); font-size: 1rem; color: var(--muted);
+}
+.query svg { flex: none; }
+.query b { color: var(--ink); font-weight: 600; }
+.result { display: grid; gap: .35rem; max-width: 720px; }
+.crumb { font: 400 .88rem/1.3 var(--body); color: var(--muted); display: flex; align-items: center; gap: .6rem; }
+.crumb .fav { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--line); display: grid; place-items: center; font: 700 .8rem var(--display); color: var(--accent); }
+.crumb strong { color: var(--ink); font-weight: 600; display: block; font-size: .95rem; }
+.result h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 2.9rem); color: var(--serp); letter-spacing: -.015em; }
+.result .snippet { color: var(--muted); font-size: 1.12rem; max-width: 62ch; }
+.result .snippet b { color: var(--ink); }
+.sitelinks { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.sitelinks a { font-size: .95rem; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); text-decoration: none; }
+.sitelinks a:hover { border-color: var(--serp); }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stat { background: var(--surface); padding: 1.1rem 1.2rem; display: grid; gap: .25rem; align-content: start; }
+.stat .num { font: 800 clamp(1.6rem, 3.4vw, 2.2rem)/1.05 var(--display); font-variant-numeric: tabular-nums; }
+.stat .num small { font-size: .55em; color: var(--good); font-weight: 700; margin-left: .2rem; }
+.stat .lbl { color: var(--muted); font-size: .95rem; line-height: 1.35; }
+.source { font: 400 .8rem/1.4 var(--mono); color: var(--muted); }
+
+/* Case study */
+.case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.steps { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; gap: .2rem; padding-left: 1rem; border-left: 2px solid var(--line); }
+.steps li span { font: 600 .78rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.steps li.win { border-left-color: var(--good); }
+figure { margin: 0; display: grid; gap: .5rem; }
+figure img, .shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
+figcaption { font-size: .92rem; color: var(--muted); }
+
+/* Tools */
+.tool { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem; align-items: start; padding-top: 2rem; border-top: 1px solid var(--line); }
+.tool .copy { display: grid; gap: .8rem; }
+.tag-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tag { font: 400 .78rem/1 var(--mono); padding: .35rem .55rem; border-radius: 6px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--line); }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .95rem; color: var(--muted); }
+.flow b { color: var(--ink); font-weight: 600; }
+.flow i { font-style: normal; color: var(--accent); }
+
+/* Gallery */
+.gallery { display: grid; gap: .75rem; }
+.track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; scrollbar-width: thin; }
+.track figure { flex: 0 0 100%; scroll-snap-align: start; min-width: 0; }
+.gal-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.gal-nav .btns { display: flex; gap: .5rem; }
+.gal-nav button { font: 600 .95rem var(--body); padding: .45rem .9rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.gal-nav button:hover { border-color: var(--serp); }
+.counter { font: 400 .85rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Workflows */
+.workflows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; display: grid; gap: .6rem; align-content: start; }
+.card .flow { font-size: .9rem; }
+.quote { border-left: 3px solid var(--accent); padding: .6rem 1rem; background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 1rem; }
+
+/* Builds + background */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.bg-list { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; }
+.bg-list li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; }
+.bg-list .when { font: 400 .85rem/1.6 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.contact { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; display: grid; gap: .8rem; }
+.contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+.copy-email { font: 600 .9rem var(--body); padding: .4rem .8rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.mono { font-family: var(--mono); font-size: .95rem; user-select: all; }
+
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case, .tool, .workflows, .two { grid-template-columns: minmax(0, 1fr); }
+  .bg-list li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .wrap { gap: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div class="query" role="img" aria-label="Search box showing: seo geo specialist houston">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span><b>seo geo specialist</b> houston</span>
+    </div>
+    <div class="result">
+      <div class="crumb"><span class="fav" aria-hidden="true">SS</span><span><strong>Sandra Showalter</strong>sshowalter73.github.io › portfolio</span></div>
+      <h1>Sandra Showalter | SEO &amp; GEO Specialist, Houston</h1>
+      <p class="snippet">Hands-on SEO since 2017. I help <b>local service businesses</b> get found on Google, in the map pack, and in AI answers, and I build <b>my own AI tools</b> to audit, propose, and report faster.</p>
+      <nav class="sitelinks" aria-label="Page sections">
+        <a href="#results">Results</a>
+        <a href="#tools">AI tools I built</a>
+        <a href="#workflows">Claude workflows</a>
+        <a href="#builds">Other builds</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="results" aria-labelledby="results-h">
+    <div class="section-head">
+      <span class="eyebrow">Case study · Pani Style Salon, Katy TX</span>
+      <h2 id="results-h">One month of local SEO, measured</h2>
+      <p class="prose">I run SEO, Google Business Profile, content, and reporting for Pani Style Salon. These are October 2026 results compared with the period before.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">325<small>+22%</small></span><span class="lbl">Google search clicks</span></div>
+      <div class="stat"><span class="num">5 → 214</span><span class="lbl">Google appearances for a new Color Correction page, avg. position 4.6</span></div>
+      <div class="stat"><span class="num">79<small>+27%</small></span><span class="lbl">Calls from the Google Business Profile</span></div>
+      <div class="stat"><span class="num">733</span><span class="lbl">Book-now clicks; over half of visitors clicked through to book</span></div>
+    </div>
+    <p class="source">Sources: Google Search Console, Google Business Profile, GA4. October 1 to 30, 2026.</p>
+
+    <div class="case">
+      <ol class="steps">
+        <li><span>Starting point</span>The salon was getting found, but its booking platform hid conversion tracking behind a paywall, so nobody could prove which pages or searches brought in bookings.</li>
+        <li><span>What I did</span>Turned the website into a tracking checkpoint that records every click out to booking, with UTM tags so AI referrals are no longer “unknown”. Rewrote homepage titles and headings for local intent, launched a Color Correction page, cut the largest homepage image from 4.8 MB to 478 KB, added internal links to booking pages, fixed alt text, and matched hours across the website and profile.</li>
+        <li><span>AI search</span>Audited what ChatGPT says about the salon. It was quoting outdated prices from third-party booking sites, so content now answers customer questions directly with FAQ and schema markup.</li>
+        <li class="win"><span>Result</span>Homepage reached #7 for “hair salon fulshear tx”, 502 profile interactions (+20%), and 16 new 5-star reviews in the same month.</li>
+      </ol>
+      <figure>
+        <img src="img/proposal-case-study.png" alt="Case study slide: Getting Found Wasn't The Problem, Proving It Worked Was, with 763 monthly visitors, 614 Google profile interactions, and 527 booking-intent actions tracked" loading="lazy" width="1521" height="855">
+        <figcaption>The case study slide my proposal tool adds to every new pitch.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="tools" aria-labelledby="tools-h">
+    <div class="section-head">
+      <span class="eyebrow">AI tools I built</span>
+      <h2 id="tools-h">Client HQ: audit, propose, report</h2>
+      <p class="prose">I built Client HQ with an AI app builder and maintain it with Claude Code. Claude pushes my changes to GitHub, which deploys them to my server. It runs three jobs that used to take me hours each.</p>
+    </div>
+
+    <article class="tool">
+      <div class="copy">
+        <h3>1. Onboarding audit</h3>
+        <p>I enter a website and its #1 target keyword. Client HQ pulls a domain overview from DataForSEO: estimated traffic, ranking keywords, where they rank, and low-rank opportunities. It sits beside a Google Business Profile check and a live discovery questionnaire I fill in on the first call.</p>
+        <div class="flow"><b>Website + keyword</b><i>→</i><b>DataForSEO</b><i>→</i><b>Rankings + gaps</b><i>→</i><b>Discovery notes</b></div>
+        <div class="tag-row"><span class="tag">DataForSEO API</span><span class="tag">Firestore</span><span class="tag">GBP diagnostics</span></div>
+      </div>
+      <figure class="shot">
+        <img src="img/hq-onboarding.png" alt="Client HQ onboarding screen showing a DataForSEO domain overview for panistylesalon.com with 262 estimated monthly visits, 84 ranking keywords, 72 low-rank opportunities, and a SERP position breakdown" loading="lazy" width="1600" height="934">
+        <figcaption>Onboarding audit for Pani Style Salon.</figcaption>
+      </figure>
+    </article>
+
+    <article class="tool">
+      <div class="copy">
+        <h3>2. 20-page proposal</h3>
+        <p>The audit data flows into a 20-page SEO and GEO proposal: market and competitor benchmarks, AI citation counts by platform, BrightLocal map-pack grid scans, a technical check-up, and a 1 to 3 month roadmap. I check every number and write the custom recommendations myself.</p>
+        <div class="tag-row"><span class="tag">BrightLocal grid scans</span><span class="tag">AI citation tracking</span><span class="tag">PageSpeed</span></div>
+        <p class="quote">To protect client information, these pages use a made-up business (Acme Plumbing &amp; Air) and sample numbers. The layout and sections match what the tool produces for real clients.</p>
+      </div>
+      <div class="gallery" aria-roledescription="carousel" aria-label="Proposal pages">
+        <div class="track" id="track" tabindex="0">
+          <figure><img src="img/proposal-summary.png" alt="Sample executive summary slide for a fictional business, Acme Plumbing and Air, with current challenges and a three-step growth strategy" loading="lazy" width="1520" height="855"><figcaption>Executive summary (sample data)</figcaption></figure>
+          <figure><img src="img/proposal-ai-presence.png" alt="Sample AI presence slide comparing citations on Google AI Overview, ChatGPT, Perplexity, and Copilot for a fictional business and two unnamed competitors" loading="lazy" width="1520" height="855"><figcaption>AI citations by platform versus competitors (sample data)</figcaption></figure>
+          <figure><img src="img/proposal-local-grid.png" alt="Sample map pack grid scan for water heater repair katy tx with an average map rank of 7.5" loading="lazy" width="1520" height="855"><figcaption>Map-pack grid scan (sample data; real scans come from BrightLocal)</figcaption></figure>
+          <figure><img src="img/proposal-roadmap.png" alt="Sample one to three month roadmap: tracking and fixes, service pages, then growing the map footprint" loading="lazy" width="1520" height="855"><figcaption>1 to 3 month roadmap (sample data)</figcaption></figure>
+        </div>
+        <div class="gal-nav">
+          <span class="counter" id="counter" aria-live="polite">1 / 4</span>
+          <div class="btns"><button type="button" id="prev" aria-label="Previous page">Previous</button><button type="button" id="next" aria-label="Next page">Next</button></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tool">
+      <div class="copy">
+        <h3>3. Monthly client report</h3>
+        <p>Once a month I pick the dates and press one button. The report pulls GA4 and Search Console numbers for that period, compares them with the last report, adds a momentum badge, and writes a plain-language update the owner can read in two minutes.</p>
+        <p class="quote">“Pani, this was a strong period. More people found you, more of them took action, and the work we have been putting in is clearly paying off.”</p>
+        <div class="tag-row"><span class="tag">GA4</span><span class="tag">Search Console</span><span class="tag">Period-over-period</span></div>
+      </div>
+      <figure class="shot">
+        <img src="img/hq-report-builder.png" alt="New report screen with period dates, a button to pull numbers from Google, and fields for GA4 and Search Console metrics" loading="lazy" width="1600" height="874">
+        <figcaption>Report builder: one button fills every field.</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <section id="workflows" aria-labelledby="wf-h">
+    <div class="section-head">
+      <span class="eyebrow">Reusable Claude workflows</span>
+      <h2 id="wf-h">Small automations I run every week</h2>
+    </div>
+    <div class="workflows">
+      <div class="card">
+        <h3>Weekly SEO news roundup</h3>
+        <p>Claude gathers the week's search and AI changes, explains each in plain terms, and flags which ones affect my clients. The useful ones become a short “this week” to-do in each client's weekly email.</p>
+        <div class="flow"><b>Search news</b><i>→</i><b>Plain summary</b><i>→</i><b>Client fit</b><i>→</i><b>Weekly email</b></div>
+      </div>
+      <div class="card">
+        <h3>Monthly client invoices</h3>
+        <p>Claude prepares each client's monthly invoice from the work logged that month, so billing takes minutes and matches the report.</p>
+        <div class="flow"><b>Work log</b><i>→</i><b>Invoice draft</b><i>→</i><b>My review</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="builds" aria-labelledby="builds-h">
+    <div class="section-head">
+      <span class="eyebrow">Other builds</span>
+      <h2 id="builds-h">Tools for the communities around me</h2>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>Bogotá Directory for Expats</h3>
+        <p>A web app built with Claude Code that helps newcomers in Bogotá find trusted services by need.</p>
+        <a href="https://visiblebysandra.github.io/SSA/" target="_blank" rel="noopener">Open the live app</a>
+      </div>
+      <div class="card">
+        <h3>Bilingual vendor registration</h3>
+        <p>For a 2025 bazaar run by the International Women’s Club of Bogotá: Google Apps Script, Forms and Sheets, payment links, table selection, and automated reminder emails, in English and Spanish.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="bg-h">
+    <div class="section-head">
+      <span class="eyebrow">Background</span>
+      <h2 id="bg-h">Data first, then search</h2>
+    </div>
+    <ul class="bg-list">
+      <li><span class="when">2017 – now</span><span><b>SEO &amp; Digital Growth Consultant.</b> Local SEO, GEO, technical audits, content, and reporting for small businesses. Founded Nerd and Found in 2026.</span></li>
+      <li><span class="when">2005 – 2009</span><span><b>Senior Analyst, DIRECTV.</b> Led a six-analyst team, kept staffing within 5% of forecast, and built dashboards that guided decisions across 22 call centers.</span></li>
+      <li><span class="when">2002 – 2005</span><span><b>Workforce Management Analyst, TeleTech.</b> Demand forecasting, scheduling, and real-time tracking.</span></li>
+    </ul>
+    <div class="tag-row">
+      <span class="tag">Google Search Console</span><span class="tag">GA4</span><span class="tag">Google Tag Manager</span><span class="tag">Google Business Profile</span><span class="tag">BrightLocal</span><span class="tag">DataForSEO</span><span class="tag">Semrush</span><span class="tag">Screaming Frog</span><span class="tag">Bing Webmaster Tools</span><span class="tag">WordPress</span><span class="tag">Claude Code</span><span class="tag">HTML / CSS / JS</span>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="contact">
+      <h2 id="contact-h">Let’s talk</h2>
+      <p class="prose">I am looking for a full-time SEO or GEO role on a team, remote or in the Houston area.</p>
+      <div class="contact-row">
+        <span class="mono" id="email">sshowalter73@gmail.com</span>
+        <button type="button" class="copy-email" id="copy">Copy email</button>
+        <a href="https://www.linkedin.com/in/sandra-showalter/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var track = document.getElementById('track');
+  var items = track.querySelectorAll('figure');
+  var counter = document.getElementById('counter');
+  function current() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function go(i) {
+    i = Math.max(0, Math.min(items.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+  }
+  document.getElementById('prev').addEventListener('click', function () { go(current() - 1); });
+  document.getElementById('next').addEventListener('click', function () { go(current() + 1); });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+  });
+  track.addEventListener('scroll', function () { counter.textContent = (current() + 1) + ' / ' + items.length; }, { passive: true });
+
+  var btn = document.getElementById('copy');
+  btn.addEventListener('click', function () {
+    var text = document.getElementById('email').textContent;
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Press Ctrl+C';
+    }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body>
+</html>
