@@ -146,6 +146,18 @@ figcaption { font-size: .92rem; color: var(--muted); }
 .mono { font-family: var(--mono); font-size: .95rem; user-select: all; }
 
 
+
+.chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; gap: .75rem; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .gl { stroke: var(--line); stroke-width: 1; }
+.chart .ax { fill: var(--muted); font: 400 13px var(--mono); }
+.chart .bar { fill: var(--serp); opacity: .55; }
+.chart .bar.hi { fill: var(--serp); opacity: 1; }
+.chart .val { fill: var(--ink); font: 600 14px var(--body); }
+.chart .nt { fill: var(--muted); font: 400 11px var(--mono); }
+.chart .mark { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 4; }
+.chart .note { fill: var(--accent); font: 600 13px var(--body); }
+
 /* Lightbox */
 figure img, .shot img { cursor: zoom-in; }
 .lb { position: fixed; inset: 0; z-index: 50; background: rgba(8,12,20,.97); backdrop-filter: blur(6px); display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: .75rem;
@@ -195,8 +207,8 @@ figure img, .shot img { cursor: zoom-in; }
   <section id="results" aria-labelledby="results-h">
     <div class="section-head">
       <span class="eyebrow">Case study · Pani Style Salon, Katy TX</span>
-      <h2 id="results-h">One month of local SEO, measured</h2>
-      <p class="prose">I run SEO, Google Business Profile, content, and reporting for Pani Style Salon. These are October 2026 results compared with the period before.</p>
+      <h2 id="results-h">Local SEO results, measured</h2>
+      <p class="prose">I run SEO, Google Business Profile, content, and reporting for Pani Style Salon. The numbers below are October 2026 compared with the period before, and the chart shows every month since tracking began.</p>
     </div>
     <div class="stats">
       <div class="stat"><span class="num">325<small>+22%</small></span><span class="lbl">Google search clicks</span></div>
@@ -204,18 +216,20 @@ figure img, .shot img { cursor: zoom-in; }
       <div class="stat"><span class="num">79<small>+27%</small></span><span class="lbl">Calls from the Google Business Profile</span></div>
       <div class="stat"><span class="num">733</span><span class="lbl">Book-now clicks; over half of visitors clicked through to book</span></div>
     </div>
-    <p class="source">Sources: Google Search Console, Google Business Profile, GA4. October 1 to 30, 2026.</p>
+    <p class="source">Sources: Google Search Console (Oct 3 to 31 vs. the 28 days before), Google Business Profile and GA4 (October vs. September 2026).</p>
 
     <div class="case">
       <ol class="steps">
         <li><span>Starting point</span>The salon was getting found, but its booking platform hid conversion tracking behind a paywall, so nobody could prove which pages or searches brought in bookings.</li>
         <li><span>What I did</span>Turned the website into a tracking checkpoint that records every click out to booking, with UTM tags so AI referrals are no longer “unknown”. Rewrote homepage titles and headings for local intent, launched a Color Correction page, cut the largest homepage image from 4.8 MB to 478 KB, added internal links to booking pages, fixed alt text, and matched hours across the website and profile.</li>
         <li><span>AI search</span>Audited what ChatGPT says about the salon. It was quoting outdated prices from third-party booking sites, so content now answers customer questions directly with FAQ and schema markup.</li>
-        <li class="win"><span>Result</span>Homepage reached #7 for “hair salon fulshear tx”, 502 profile interactions (+20%), and 16 new 5-star reviews in the same month.</li>
+        <li class="win"><span>Result</span>Homepage reached #7 for “hair salon fulshear tx”, profile interactions rose 20%, and salon bookings grew from 259 in September to 323 in October (+25%).</li>
+        <li><span>November</span>Published a keratin service page, rewrote 15 booking-service descriptions, fixed two booking buttons, and started an A/B test on the homepage booking button wording.</li>
       </ol>
-      <figure>
-        <img src="img/proposal-case-study.png" alt="Case study slide: Getting Found Wasn't The Problem, Proving It Worked Was, with 763 monthly visitors, 614 Google profile interactions, and 527 booking-intent actions tracked" loading="lazy" width="1521" height="855">
-        <figcaption>The case study slide my proposal tool adds to every new pitch.</figcaption>
+      <figure class="chart-card">
+        <h3>Visitor actions tracked per month, 2026</h3>
+        <svg viewBox="0 0 800 320" role="img" aria-label="Bar chart of visitor actions tracked per month for Pani Style Salon in 2026: April to June not tracked, July 280, August 527, September 360, October 436, November 447." class="chart"><line x1="56" x2="784" y1="272.0" y2="272.0" class="gl"/><text x="46" y="276.0" text-anchor="end" class="ax">0</text><line x1="56" x2="784" y1="189.3" y2="189.3" class="gl"/><text x="46" y="193.3" text-anchor="end" class="ax">200</text><line x1="56" x2="784" y1="106.7" y2="106.7" class="gl"/><text x="46" y="110.7" text-anchor="end" class="ax">400</text><line x1="56" x2="784" y1="24.0" y2="24.0" class="gl"/><text x="46" y="28.0" text-anchor="end" class="ax">600</text><text x="101.5" y="264.0" text-anchor="middle" class="nt">not tracked</text><text x="101.5" y="294.0" text-anchor="middle" class="ax">Apr</text><text x="192.5" y="264.0" text-anchor="middle" class="nt">not tracked</text><text x="192.5" y="294.0" text-anchor="middle" class="ax">May</text><text x="283.5" y="264.0" text-anchor="middle" class="nt">not tracked</text><text x="283.5" y="294.0" text-anchor="middle" class="ax">Jun</text><rect x="349.0" y="156.3" width="51.0" height="115.7" rx="4" class="bar"/><text x="374.5" y="148.3" text-anchor="middle" class="val">280</text><text x="374.5" y="294.0" text-anchor="middle" class="ax">Jul</text><rect x="440.0" y="54.2" width="51.0" height="217.8" rx="4" class="bar"/><text x="465.5" y="46.2" text-anchor="middle" class="val">527</text><text x="465.5" y="294.0" text-anchor="middle" class="ax">Aug</text><rect x="531.0" y="123.2" width="51.0" height="148.8" rx="4" class="bar"/><text x="556.5" y="115.2" text-anchor="middle" class="val">360</text><text x="556.5" y="294.0" text-anchor="middle" class="ax">Sep</text><rect x="622.0" y="91.8" width="51.0" height="180.2" rx="4" class="bar hi"/><text x="647.5" y="83.8" text-anchor="middle" class="val">436</text><text x="647.5" y="294.0" text-anchor="middle" class="ax">Oct</text><rect x="713.0" y="87.2" width="51.0" height="184.8" rx="4" class="bar"/><text x="738.5" y="79.2" text-anchor="middle" class="val">447</text><text x="738.5" y="294.0" text-anchor="middle" class="ax">Nov</text><line x1="329.0" x2="329.0" y1="24" y2="272" class="mark"/><text x="321.0" y="56" text-anchor="end" class="note">Tracking set up in July</text></svg>
+        <figcaption>Booking clicks, calls, and contact clicks recorded on the website (GA4). Before July, none of these were tracked.</figcaption>
       </figure>
     </div>
   </section>
